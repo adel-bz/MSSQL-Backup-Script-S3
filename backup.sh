@@ -18,7 +18,6 @@ for DB_NAME in "${DB_NAMES[@]}"; do
     sudo docker exec -i $CONTAINER_NAME /opt/mssql-tools/bin/sqlcmd \
          -S localhost -U SA -P $SA_PASSWORD \
          -Q "BACKUP DATABASE [$DB_NAME] TO DISK = N'$CONTAINER_PATH' WITH NOFORMAT, NOINIT, NAME = '$EXPORT_NAME_FINAL', SKIP, NOREWIND, NOUNLOAD, STATS = 10" &
-         sleep 2
 
     if [ $? -eq 0 ]; then
          echo "✅ Extracts backup for $DB_NAME from container to host..."
